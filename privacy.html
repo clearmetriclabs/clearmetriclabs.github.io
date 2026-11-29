@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Budget &amp; Burn for Jira | Clearmetric Labs</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #0052cc; --border: #e2e8f0; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 48px 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 32px; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+    nav a { margin-left: 18px; color: var(--accent); text-decoration: none; font-size: 15px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 32px; }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    h2 { margin-top: 26px; font-size: 18px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; }
+    th { background: #f1f5f9; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+    footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">Clearmetric Labs</a>
+      <nav>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+        <a href="terms.html">Terms (EULA)</a>
+      </nav>
+    </header>
+
+    <div class="card">
+      <h1>Privacy Policy &amp; Data Security Statement</h1>
+      <div class="meta">App: Budget &amp; Burn for Jira &middot; Vendor: Clearmetric Labs &middot; Effective Date: November 29, 2026</div>
+
+      <h2>1. Summary</h2>
+      <p>Budget &amp; Burn for Jira ("the App") is built 100% on Atlassian Forge and runs exclusively inside Atlassian's infrastructure. Clearmetric Labs operates no external servers for the App. No customer Jira data is transmitted outside Atlassian, and Clearmetric Labs has no access to your Jira issues, worklogs, or stored budget configuration.</p>
+
+      <h2>2. Runs on Atlassian &amp; Zero External Egress</h2>
+      <p>The App executes solely within the Atlassian Forge runtime. Its manifest declares zero external fetch URLs, zero remote backends, and zero third-party analytics or tracking libraries.</p>
+
+      <h2>3. Permissions (Scopes)</h2>
+      <table>
+        <thead><tr><th>Scope</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>read:jira-work</code></td><td>Read projects, issues, labels, and worklogs to calculate period hours and budget burn.</td></tr>
+          <tr><td><code>read:jira-user</code></td><td>Display user names next to worklogs and administrator rate overrides.</td></tr>
+          <tr><td><code>storage:app</code></td><td>Store project budget configuration inside Atlassian Forge Key-Value Storage (KVS).</td></tr>
+        </tbody>
+      </table>
+      <p>The App requests no write permissions to Jira issues, worklogs, or users. Every Jira API call runs as the signed-in user (<code>asUser</code>), automatically enforcing Jira project permissions, issue security levels, and worklog visibility restrictions.</p>
+
+      <h2>4. Data Stored in Atlassian Forge Storage</h2>
+      <p>Scoped strictly to your Atlassian site inside Atlassian Forge KVS, the App stores only:</p>
+      <ul>
+        <li>Project budget amount and three-letter currency code</li>
+        <li>Default hourly rate and optional per-user hourly rates keyed by Atlassian <code>accountId</code></li>
+        <li>Non-billable issue label setting</li>
+      </ul>
+      <p>Because per-user hourly rates are linked to an Atlassian <code>accountId</code>, they may constitute personal data. Access to configured hourly rates and per-user cost breakdowns is restricted server-side to project and Jira administrators only.</p>
+
+      <h2>5. Data Not Stored</h2>
+      <p>Jira issue summaries, worklog entries, comments, and user profiles are read live on demand and are never copied into App storage. CSV exports are generated on demand inside the Forge runtime for the signed-in user and are never transmitted to Clearmetric Labs.</p>
+
+      <h2>6. Data Security &amp; Residency</h2>
+      <p>All App data remains inside Atlassian Forge storage, protected by Atlassian's encryption in transit and at rest and subject to Atlassian Forge data residency controls where supported by your Atlassian site.</p>
+
+      <h2>7. Retention &amp; Deletion</h2>
+      <p>Configuration data remains in Atlassian Forge storage while the App is installed. Project or Jira administrators can remove or overwrite individual user rates at any time inside the App settings. When you uninstall the App, Atlassian handles deletion of Forge app storage in accordance with Atlassian's Forge data retention policy. Clearmetric Labs keeps no external copies.</p>
+
+      <h2>8. Logs &amp; Support Communications</h2>
+      <p>The App does not log personal data, hourly rates, or worklog contents. If you email support, we use your contact details solely to respond to your support request.</p>
+
+      <h2>9. Sub-processors</h2>
+      <p>None, other than Atlassian as the Forge hosting platform.</p>
+
+      <h2>10. Contact</h2>
+      <p>For privacy inquiries, data requests, or security reports, email <a href="mailto:danny102.apps@gmail.com">danny102.apps@gmail.com</a>. We aim to respond within 2 business days.</p>
+    </div>
+
+    <footer>&copy; 2026 Clearmetric Labs</footer>
+  </div>
+</body>
+</html>
