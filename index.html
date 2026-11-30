@@ -6,9 +6,9 @@
   <title>Budget &amp; Burn for Jira — Clearmetric Labs</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <style>
-    :root { --bg: #f6f3ee; --card: #ffffff; --text: #181c20; --muted: #525b66; --accent: #c97a16; --ink: #181c20; --amber: #f2a33a; --border: #e5e0d8; }
+    :root { --bg: #f6f3ee; --card: #ffffff; --text: #181c20; --muted: #525b66; --accent: #c97a16; --ink: #181c20; --amber: #f2a33a; --border: #e5e0d8; --tint: #faf7f2; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 48px 20px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px; }
     header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 32px; flex-wrap: wrap; gap: 12px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
     .brand img { width: 28px; height: 28px; border-radius: 6px; }
@@ -16,9 +16,17 @@
     nav a:hover { color: var(--accent); text-decoration: underline; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 28px; margin-bottom: 20px; }
     h1 { margin: 0 0 12px; font-size: 28px; }
-    h2 { margin: 0 0 10px; font-size: 20px; }
+    h2 { margin: 0 0 12px; font-size: 20px; }
     .badge { display: inline-block; background: #181c20; color: #f6f3ee; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; border-left: 4px solid var(--amber); }
     ul { padding-left: 20px; }
+    figure { margin: 20px 0 0; }
+    figure img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; display: block; }
+    figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--tint); font-weight: 600; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+    .muted { color: var(--muted); font-size: 14px; }
     footer { margin-top: 40px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
   </style>
 </head>
@@ -27,6 +35,7 @@
     <header>
       <a class="brand" href="index.html"><img src="logo-144.png" alt="Budget &amp; Burn logo">Clearmetric Labs</a>
       <nav>
+        <a href="guide.html">Guide</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="support.html">Support</a>
         <a href="terms.html">Terms (EULA)</a>
@@ -36,19 +45,71 @@
     <div class="card">
       <div class="badge">Runs on Atlassian &middot; Read-Only &middot; Zero External Servers</div>
       <h1>Budget &amp; Burn for Jira</h1>
-      <p>Track project budgets, billable vs. non-billable cost, and linear burn forecasts directly from native Jira worklogs—without buying a separate timesheet add-on.</p>
+      <p>Track project budgets, billable vs. non-billable cost, and linear burn forecasts directly from native Jira worklogs&mdash;without buying a separate timesheet add-on.</p>
       <ul>
         <li><strong>Zero-hour issues excluded automatically:</strong> Filter by month or custom UTC date range and see only issues with logged work.</li>
-        <li><strong>Role-isolated security:</strong> Runs 100% on Atlassian Forge as the signed-in user (<code>asUser</code>). Hourly rates and per-user costs are restricted to Jira and project administrators.</li>
-        <li><strong>Minimal read-only scopes:</strong> Requests only <code>read:jira-work</code>, <code>read:jira-user</code>, and <code>storage:app</code>. Zero data egress.</li>
+        <li><strong>Role-isolated security:</strong> Runs 100% on Atlassian Forge as the signed-in user (<code>asUser</code>). Hourly rates and per-user costs are restricted server-side to Jira and project administrators.</li>
+        <li><strong>Minimal read-only scopes:</strong> Requests only <code>read:jira-work</code>, <code>read:jira-user</code>, and <code>storage:app</code>. Zero external egress.</li>
       </ul>
+      <figure>
+        <img src="dashboard-preview.png" alt="Budget &amp; Burn for Jira dashboard showing budget health, progress bar, spend breakdown, and worklog author costs">
+        <figcaption>Live Jira project sidebar view: fixed 80% / 100% budget health status, billable vs. non-billable totals, linear burn runway, and author breakdown.</figcaption>
+      </figure>
+    </div>
+
+    <div class="card">
+      <h2>Pricing Summary (Paid via Atlassian Marketplace)</h2>
+      <p class="muted">Every new installation includes a standard <strong>30-day free trial</strong> with all features unlocked. Annual subscriptions are priced at 10&times; the monthly tier rate.</p>
+      <table>
+        <thead>
+          <tr><th>Jira User Tier</th><th>Monthly Rate</th><th>Annual Billing</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1&ndash;10 users</strong></td><td><strong>Free ($0 / month)</strong></td><td>Free ($0 / year)</td></tr>
+          <tr><td><strong>11&ndash;100 users</strong></td><td>$0.60 / user / month</td><td>10&times; monthly rate</td></tr>
+          <tr><td><strong>101&ndash;250 users</strong></td><td>$0.45 / user / month</td><td>10&times; monthly rate</td></tr>
+          <tr><td><strong>251+ users</strong></td><td>$0.30 / user / month</td><td>10&times; monthly rate</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>What Is Supported vs. Deliberately Not Included</h2>
+      <table>
+        <thead>
+          <tr><th>Supported by Design</th><th>Deliberately Not Included</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Native Jira worklog reading (<code>read:jira-work</code>) with zero-hour issue exclusion</td>
+            <td>Timesheet entry, editing, or approval workflows (read-only reporting)</td>
+          </tr>
+          <tr>
+            <td>Per-project budget, single project currency, and admin-only default + per-user hourly rates</td>
+            <td>Multi-currency FX conversion within a single Jira project</td>
+          </tr>
+          <tr>
+            <td>UTC reporting periods (All time, This month, Last month, Last 30 days, Custom range)</td>
+            <td>Automatic per-user rate remapping for worklogs authored by third-party app accounts</td>
+          </tr>
+          <tr>
+            <td>Billable vs. non-billable split, linear burn forecast, and formula-sanitized CSV exports</td>
+            <td>PDF report generation (use Copy CSV for Excel or Google Sheets)</td>
+          </tr>
+          <tr>
+            <td>100% Forge runtime (<code>asUser</code>, 18-second partial-scan safeguard, zero external egress)</td>
+            <td>External databases, remote servers, or third-party analytics trackers</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="card">
       <h2>Documentation &amp; Legal Links</h2>
       <ul>
+        <li><a href="guide.html">User Guide &amp; Calculation Reference (2-Minute Setup, Formulas, Permissions)</a></li>
         <li><a href="privacy.html">Privacy Policy &amp; Data Security Statement</a></li>
-        <li><a href="support.html">Customer Support &amp; SLA</a></li>
+        <li><a href="support.html">Customer Support &amp; FAQ</a></li>
         <li><a href="terms.html">End User License Agreement (EULA)</a></li>
       </ul>
     </div>

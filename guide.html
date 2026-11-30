@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Guide &amp; Calculation Specs — Budget &amp; Burn for Jira | Clearmetric Labs</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root { --bg: #f6f3ee; --card: #ffffff; --text: #181c20; --muted: #525b66; --accent: #c97a16; --ink: #181c20; --amber: #f2a33a; --border: #e5e0d8; --tint: #faf7f2; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 32px; flex-wrap: wrap; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+    .brand img { width: 28px; height: 28px; border-radius: 6px; }
+    nav a { margin-left: 18px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+    nav a:hover, nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 28px 32px; margin-bottom: 20px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { margin: 0 0 12px; font-size: 20px; }
+    h3 { margin: 18px 0 8px; font-size: 16px; }
+    .lead { color: var(--muted); margin: 0; font-size: 15px; }
+    ol, ul { padding-left: 22px; margin: 10px 0; }
+    li { margin-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--tint); font-weight: 600; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+    .callout { background: var(--tint); border-left: 4px solid var(--amber); padding: 12px 16px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+    footer { margin-top: 32px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html"><img src="logo-144.png" alt="Budget &amp; Burn logo">Clearmetric Labs</a>
+      <nav>
+        <a href="guide.html" aria-current="page">Guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+        <a href="terms.html">Terms (EULA)</a>
+      </nav>
+    </header>
+
+    <div class="card">
+      <h1>User Guide &amp; Calculation Reference</h1>
+      <p class="lead">Set up <strong>Budget &amp; Burn for Jira</strong> in two minutes, verify how every figure is calculated, and review role permissions and partial-scan handling.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Two-Minute Quick Start</h2>
+      <ol>
+        <li><strong>Confirm Jira Time Tracking is active:</strong> In Jira, verify that Time Tracking is enabled and that team members log work directly on issues using Jira's native <strong>Log work</strong> field.</li>
+        <li><strong>Open Budget &amp; Burn:</strong> Go to your Jira project and select <strong>Budget &amp; Burn</strong> from the left project sidebar. If no budget or default rate is configured yet, an onboarding banner explains what to set up next.</li>
+        <li><strong>Configure your budget and rates (Admins only):</strong> Open the <strong>Settings</strong> tab (or <strong>Project budget settings</strong>), enter a <strong>Budget amount</strong>, select a <strong>Currency</strong>, set a <strong>Default hourly rate</strong>, enter any <strong>Non-billable issue labels</strong> (comma-separated, e.g., <code>non-billable, internal</code>), add optional <strong>Hourly rate overrides</strong> per user, and click <strong>Save project settings</strong>. You will see a confirmation banner and updated totals.</li>
+        <li><strong>Filter by UTC period and export CSV:</strong> Select a <strong>Report period</strong> (<code>All time</code>, <code>This month</code>, <code>Last month</code>, <code>Last 30 days</code>, or <code>Custom range</code>), click <strong>Apply period</strong>, inspect the <strong>Overview</strong> and <strong>Breakdown</strong> tabs, and copy <strong>Issue detail CSV</strong> or <strong>User summary CSV</strong> from <strong>Export CSV</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>2. Calculation Specifications</h2>
+      <table>
+        <thead>
+          <tr><th>Metric or Rule</th><th>Exact Definition</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Budget used (%)</strong></td>
+            <td><code>(Total period cost / Configured budget) &times; 100</code>. Displays <code>Unavailable</code> when the configured budget is <code>0</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Health status badge</strong></td>
+            <td>Fixed thresholds: <code>&lt; 80%</code> shows <strong>On track</strong>, <code>80% &ndash; 99.99%</code> shows <strong>At risk</strong>, and <code>&ge; 100%</code> shows <strong>Over budget</strong>. Shows <strong>No budget set</strong> when budget is <code>0</code>. Omitted on partial scans to prevent misleading status alerts.</td>
+          </tr>
+          <tr>
+            <td><strong>Daily burn rate</strong></td>
+            <td><code>Total period cost / max(1, Active UTC workdays)</code>, where <strong>Active UTC workdays</strong> is the count of distinct UTC calendar dates that contain at least one positive visible worklog in the selected period.</td>
+          </tr>
+          <tr>
+            <td><strong>Projected budget runway</strong></td>
+            <td><code>max(0, Budget remaining) / Daily burn rate</code> active workdays when <code>Daily burn rate &gt; 0</code>; otherwise <code>Unavailable (no spend)</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Budget remaining by period</strong></td>
+            <td><code>Configured budget &minus; Total period cost</code> for the selected period. Period filters compare each worklog's <code>started</code> timestamp converted to UTC calendar dates (start and end dates are inclusive).</td>
+          </tr>
+          <tr>
+            <td><strong>Zero-hour issue auto-exclusion</strong></td>
+            <td>Issues with zero logged time in Jira are excluded before scanning worklog pages (<code>timespent &gt; 0</code>). When a period filter is active, issues with zero visible worklogs inside that period are also excluded from tables and CSV exports.</td>
+          </tr>
+          <tr>
+            <td><strong>Billable vs. non-billable split</strong></td>
+            <td>An issue that carries a configured non-billable label is classified as <strong>Non-billable</strong>; all other issues with logged hours are <strong>Billable</strong>. Matching is case-insensitive and supports comma-separated labels in v2.3.0+.</td>
+          </tr>
+          <tr>
+            <td><strong>CSV formula safety</strong></td>
+            <td>Values starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> (including after leading whitespace or line breaks) are prefixed with a single quote (<code>'</code>) in both CSV exports.</td>
+          </tr>
+          <tr>
+            <td><strong>App-authored worklogs</strong></td>
+            <td>Worklogs created by an app account (<code>accountType === "app"</code>) trigger a warning banner and remain attributed to the author account listed by Jira rather than being guessed per person.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>3. Role Permissions &amp; <code>asUser</code> Security Model</h2>
+      <p>Every Jira REST API request executes strictly as the signed-in user (<code>api.asUser().requestJira(...)</code>). Jira automatically enforces project browse access, issue security levels, and worklog visibility restrictions before data reaches the dashboard.</p>
+      <table>
+        <thead>
+          <tr><th>Capability</th><th>Jira / Project Admin</th><th>Non-Admin Project Member</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Jira issue &amp; worklog scope</strong></td>
+            <td>Issues and worklogs visible to that admin via <code>asUser</code></td>
+            <td>Issues and worklogs visible to that member via <code>asUser</code></td>
+          </tr>
+          <tr>
+            <td><strong>Budget settings &amp; save action</strong></td>
+            <td>Visible; server verifies <code>ADMINISTER_PROJECTS</code> or <code>ADMINISTER</code> on every write</td>
+            <td>Hidden in UI; direct bridge calls to <code>saveProjectConfig</code> are rejected server-side</td>
+          </tr>
+          <tr>
+            <td><strong>Default rate &amp; per-user overrides</strong></td>
+            <td>Visible and editable (stored in Atlassian Forge KVS)</td>
+            <td>Stripped server-side from resolver responses</td>
+          </tr>
+          <tr>
+            <td><strong>Author breakdown &amp; User CSV</strong></td>
+            <td>Shows <code>Author</code>, <code>Hours</code>, and <code>Cost</code></td>
+            <td>Shows <code>Author</code> and <code>Hours</code> only; <code>Cost</code> and <code>Currency</code> omitted server-side to block rate inference</td>
+          </tr>
+          <tr>
+            <td><strong>Issue breakdown &amp; Issue CSV</strong></td>
+            <td>Shows <code>Issue</code>, <code>Summary</code>, <code>Classification</code>, <code>Hours</code>, and <code>Cost</code></td>
+            <td>Shows <code>Cost</code> by default; admins can optionally enable <strong>Hide issue costs for non-admins</strong> in Settings to strip issue-level costs server-side</td>
+          </tr>
+          <tr>
+            <td><strong>Technical diagnostics</strong></td>
+            <td>Available behind the admin-only <strong>Show technical diagnostics</strong> toggle</td>
+            <td>Hidden</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>4. Large Projects &amp; 18-Second Partial Scans</h2>
+      <p>To keep dashboards responsive within Forge function limits, each scan uses an <strong>18-second (18,000 ms)</strong> soft deadline across Jira search and worklog pagination requests.</p>
+      <ul>
+        <li><strong>What happens if the limit is reached:</strong> The scan stops safely instead of failing with a timeout or blank error screen. Totals, tables, and CSV outputs reflect all worklogs collected up to that point and are clearly labeled <strong>(partial)</strong>.</li>
+        <li><strong>Why the health badge is hidden:</strong> When a scan is partial, the <strong>On track / At risk / Over budget</strong> badge is omitted so incomplete totals do not trigger false alerts.</li>
+        <li><strong>Recommended actions:</strong> Switch <strong>Report period</strong> from <code>All time</code> to <code>This month</code>, <code>Last 30 days</code>, or a shorter <code>Custom range</code>, or click <strong>Retry report</strong>. Admins can check <strong>Show technical diagnostics</strong> in Settings to view scanned issue and worklog counts.</li>
+      </ul>
+      <div class="callout">
+        Need help troubleshooting a specific project or period filter? Check the <a href="support.html">Support FAQ</a> or email <a href="mailto:danny102.apps@gmail.com">danny102.apps@gmail.com</a>.
+      </div>
+    </div>
+
+    <footer>&copy; 2026 Clearmetric Labs &middot; Contact: <a href="mailto:danny102.apps@gmail.com">danny102.apps@gmail.com</a></footer>
+  </div>
+</body>
+</html>
