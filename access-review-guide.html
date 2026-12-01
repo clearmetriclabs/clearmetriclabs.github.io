@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Guide &amp; Audit Reference — Access Review Pack for Jira | Clearmetric Labs</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root { --bg: #f6f3ee; --card: #ffffff; --text: #181c20; --muted: #525b66; --accent: #c97a16; --ink: #181c20; --amber: #f2a33a; --border: #e5e0d8; --tint: #faf7f2; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 32px; flex-wrap: wrap; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+    .brand img { width: 28px; height: 28px; border-radius: 6px; }
+    nav a { margin-left: 18px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+    nav a:hover, nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 28px 32px; margin-bottom: 20px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { margin: 0 0 12px; font-size: 20px; }
+    .lead { color: var(--muted); margin: 0; font-size: 15px; }
+    ol, ul { padding-left: 22px; margin: 10px 0; }
+    li { margin-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--tint); font-weight: 600; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+    .callout { background: var(--tint); border-left: 4px solid var(--amber); padding: 12px 16px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+    footer { margin-top: 32px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html"><img src="logo-144.png" alt="Clearmetric Labs logo">Clearmetric Labs</a>
+      <nav>
+        <a href="access-review-guide.html" aria-current="page">Access Review Guide</a>
+        <a href="access-review-privacy.html">Privacy Policy</a>
+        <a href="access-review-support.html">Support</a>
+        <a href="access-review-terms.html">Terms (EULA)</a>
+      </nav>
+    </header>
+
+    <div class="card">
+      <h1>Access Review Pack for Jira &mdash; User Guide</h1>
+      <p class="lead">Run SOC 2 and ISO 27001 quarterly Jira access reviews in minutes: expand permission schemes, roles, and groups to individual accounts, compare snapshots, record sign-offs, and export audit-ready CSVs.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Two-Minute Quick Start</h2>
+      <ol>
+        <li><strong>Open the app as a Jira Administrator:</strong> Go to <strong>Jira Settings &rarr; Apps &rarr; Access Review Pack</strong>. Non-administrators are blocked server-side from viewing snapshots or saving sign-offs.</li>
+        <li><strong>Capture a baseline snapshot:</strong> On <strong>Overview &amp; Capture</strong>, enter an optional snapshot label (for example, <code>2026-Q4-Review</code>), choose <strong>All company-managed projects</strong> or a single project, and click <strong>Capture Snapshot</strong>.</li>
+        <li><strong>Inspect the Matrix and record sign-offs:</strong> Open <strong>Matrix &amp; Sign-Off</strong>, filter by project, permission, account status (including <code>Inactive</code>), or decision, and click <strong>Approve</strong> or <strong>Revoke</strong> with an optional audit note. You can also bulk-approve confirmed unchanged rows.</li>
+        <li><strong>Compare quarterly snapshots:</strong> Open <strong>Quarterly Diff</strong> to compare a baseline snapshot against a newer snapshot. Added, Removed, Changed, Unverified, and Unchanged grants are counted separately.</li>
+        <li><strong>Export audit CSV evidence:</strong> Open <strong>Export CSV &amp; Scope</strong> and click <strong>Generate Audit CSVs</strong> to build formula-sanitized <strong>Matrix + Sign-Off CSV</strong> and <strong>Quarterly Diff CSV</strong> files on demand.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>2. How Permissions &amp; Diff Integrity Work</h2>
+      <table>
+        <thead>
+          <tr><th>Rule or Feature</th><th>Exact Behavior</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Grant path expansion</strong></td>
+            <td>Reads each company-managed project's permission scheme, resolves direct users, project leads, project role members, and paginated group memberships (including inactive users), and aggregates permissions per <code>(projectKey, accountId, sourceType, sourceId)</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Stable identity keys</strong></td>
+            <td>Comparison keys use stable Jira IDs (<code>accountId</code>, <code>groupId</code>, <code>roleId</code>) rather than display names, so renaming a group or project role does not create false removals.</td>
+          </tr>
+          <tr>
+            <td><strong>Unverified safeguard</strong></td>
+            <td>If any Jira API call returns <code>403</code>, fails, hits the 18-second safety deadline, or if a project is outside a snapshot's scope, affected rows are marked <strong>Unverified</strong> and are <strong>never</strong> misreported as <strong>Removed</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Policy &amp; public grants</strong></td>
+            <td><code>anyone</code> (including legacy empty-group holders) is flagged as <strong>High risk</strong> (<code>public_anonymous</code>); <code>applicationRole</code> is flagged as <code>any_licensed_user</code>; dynamic issue-level holders (such as Reporter or Assignee) are recorded separately and included in CSV exports.</td>
+          </tr>
+          <tr>
+            <td><strong>Snapshot retention</strong></td>
+            <td>Up to 8 snapshots are retained per site in chunked Forge KVS storage. When 7 or more snapshots exist, a retention notice warns that capturing a 9th snapshot retires the oldest snapshot and its sign-offs.</td>
+          </tr>
+          <tr>
+            <td><strong>CSV formula safety</strong></td>
+            <td>Cells starting with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, or carriage return are prefixed with a single quote (<code>'</code>) to prevent spreadsheet formula injection.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>3. Read-Only Architecture &amp; Scope Boundaries</h2>
+      <div class="callout"><strong>Zero write scopes &middot; Runs on Atlassian:</strong> The app requests only <code>read:jira-work</code>, <code>read:jira-user</code>, <code>read:group:jira</code>, <code>read:user:jira</code>, <code>read:avatar:jira</code>, and <code>storage:app</code>. Marking a row <strong>Revoke</strong> records a review decision for your audit log and never modifies Jira permissions.</div>
+      <table>
+        <thead>
+          <tr><th>In Scope</th><th>Explicitly Out of Scope</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Company-managed Jira projects (<code>style: classic</code>), permission schemes, project roles, direct users, project leads, and paginated group expansion</td>
+            <td>Team-managed projects (explicitly listed as <code>Excluded (Team-managed)</code> in UI and CSV)</td>
+          </tr>
+          <tr>
+            <td>Static permission grant paths, policy grants (<code>anyone</code>, <code>applicationRole</code>), active/inactive user status, quarterly diffs, and reviewer sign-offs</td>
+            <td>Issue security levels, issue-level dynamic conditions (reporter, assignee, custom fields), and Atlassian product license entitlements</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>4. Pricing Summary (Paid via Atlassian Marketplace)</h2>
+      <p>Every new installation includes a standard <strong>30-day free trial</strong>. Annual plans are priced at 10&times; the monthly rate.</p>
+      <table>
+        <thead>
+          <tr><th>Jira User Tier</th><th>Monthly Rate</th><th>Annual Billing</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1&ndash;10 users</strong></td><td><strong>Free ($0 / month)</strong></td><td>Free ($0 / year)</td></tr>
+          <tr><td><strong>11&ndash;100 users</strong></td><td>$1.40 / user / month</td><td>10&times; monthly rate</td></tr>
+          <tr><td><strong>101&ndash;250 users</strong></td><td>$1.00 / user / month</td><td>10&times; monthly rate</td></tr>
+          <tr><td><strong>251+ users</strong></td><td>$0.65 / user / month</td><td>10&times; monthly rate</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>&copy; 2026 Clearmetric Labs &middot; Support: <a href="mailto:danny102.apps@gmail.com">danny102.apps@gmail.com</a></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Access Review Pack for Jira | Clearmetric Labs</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root { --bg: #f6f3ee; --card: #ffffff; --text: #181c20; --muted: #525b66; --accent: #c97a16; --ink: #181c20; --border: #e5e0d8; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 32px; flex-wrap: wrap; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+    .brand img { width: 28px; height: 28px; border-radius: 6px; }
+    nav a { margin-left: 18px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+    nav a:hover, nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 32px; margin-bottom: 20px; }
+    h1 { margin: 0 0 12px; font-size: 26px; }
+    h2 { margin-top: 24px; font-size: 18px; }
+    .faq-q { font-weight: 700; margin: 18px 0 4px; }
+    .faq-a { margin: 0 0 12px; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+    footer { margin-top: 32px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html"><img src="logo-144.png" alt="Clearmetric Labs logo">Clearmetric Labs</a>
+      <nav>
+        <a href="access-review-guide.html">Access Review Guide</a>
+        <a href="access-review-privacy.html">Privacy Policy</a>
+        <a href="access-review-support.html" aria-current="page">Support</a>
+        <a href="access-review-terms.html">Terms (EULA)</a>
+      </nav>
+    </header>
+
+    <div class="card">
+      <h1>Customer Support &mdash; Access Review Pack for Jira</h1>
+      <p>Need help with <strong>Access Review Pack for Jira</strong>? Email us directly and we will respond within 2 business days (Monday&ndash;Friday, UTC+9). For quick-start steps and scope rules, see the <a href="access-review-guide.html">User Guide</a>.</p>
+      <ul>
+        <li><strong>Support Email:</strong> <a href="mailto:danny102.apps@gmail.com">danny102.apps@gmail.com</a></li>
+        <li><strong>Response Target:</strong> Within 2 business days (standard email support)</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <p class="faq-q">1. Why do I see "Jira Administrator access required"?</p>
+      <p class="faq-a">Access Review Pack reads site-wide permission schemes and group memberships. Both the Jira Admin Page entry point and every backend resolver enforce Jira's <code>ADMINISTER</code> global permission server-side.</p>
+
+      <p class="faq-q">2. Why are my team-managed projects listed under "Excluded projects"?</p>
+      <p class="faq-a">Team-managed projects do not use classic Jira permission schemes. To keep audit evidence accurate, Access Review Pack reviews company-managed projects and explicitly lists excluded team-managed projects in both the UI and exported CSVs.</p>
+
+      <p class="faq-q">3. What does "Unverified" mean in Quarterly Diff?</p>
+      <p class="faq-a">If a Jira API request failed (for example, HTTP 403 or the 18-second safety deadline) or if a project was not included in one of the two compared snapshots, Access Review Pack marks affected rows as <code>Unverified</code> instead of falsely claiming access was removed.</p>
+
+      <p class="faq-q">4. Does clicking "Revoke" remove permissions in Jira?</p>
+      <p class="faq-a">No. Access Review Pack is 100% read-only with zero write scopes. Clicking <strong>Revoke</strong> records a <code>revoke_required</code> audit decision and reviewer stamp for your remediation tracking and CSV evidence.</p>
+
+      <p class="faq-q">5. Why does the CSV contain accountId instead of email addresses?</p>
+      <p class="faq-a">By design, Access Review Pack does not store personal data (names or email addresses) in app storage. The UI displays live names and avatars through Forge's native <code>&lt;User&gt;</code> component, while snapshots and CSVs use Atlassian <code>accountId</code>, active status, and email visibility state.</p>
+
+      <p class="faq-q">6. What if my site has many projects and hits the 18-second capture limit?</p>
+      <p class="faq-a">Select a single project in the <strong>Project scope</strong> dropdown on <strong>Overview &amp; Capture</strong> to capture and review large projects individually without partial timeouts.</p>
+    </div>
+
+    <footer>&copy; 2026 Clearmetric Labs</footer>
+  </div>
+</body>
+</html>
